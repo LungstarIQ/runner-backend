@@ -1,6 +1,7 @@
 package com.runner.backend.model;
 
 import com.runner.backend.enums.ErrandCategory;
+import com.runner.backend.enums.PaymentMethod;
 import com.runner.backend.enums.State;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,4 +27,5 @@ public class Errand {
     private Instant claimedAt;
     private Instant deliveredAt;
     private Instant deadlineAt;
+    private PaymentMethod paymentMethod;
 }

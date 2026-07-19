@@ -16,11 +16,6 @@ public class UserController {
     private final UserService userService;
     private final CurrentUserHolder currentUserHolder;
 
-    // Creates the DbUser row on first call for a given X-User-Id, just
-    // returns it on every call after. For Postman: set X-User-Id to any
-    // string (e.g. "test-poster-1") -- no real auth needed right now,
-    // see DevUserFilter. When real auth comes back, this stays exactly
-    // the same; only DevUserFilter's internals change.
     @PostMapping("/me")
     public AppUser me() {
         String uid = currentUserHolder.getFirebaseUid();
