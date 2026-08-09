@@ -1,0 +1,16 @@
+package com.runner.backend.enums;
+
+public enum ErrandStatus {
+    POSTED,
+    CLAIMED,
+    RUNNER_EN_ROUTE_TO_PICKUP,
+    PICKUP_CONFIRMED,
+    RUNNER_EN_ROUTE_TO_DELIVERY,
+    DELIVERED,
+    AWAITING_PAYMENT,
+    PROCESSING_PAYMENT,
+    PAYMENT_FAILED,
+    COMPLETED,
+    CANCELLED,
+    DISPUTED
+}

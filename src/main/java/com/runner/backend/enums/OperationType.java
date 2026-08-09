@@ -1,0 +1,12 @@
+package com.runner.backend.enums;
+
+public enum OperationType {
+    PROCESS_PAYMENT,
+    RELEASE_PAYMENT,
+    SEND_NOTIFICATION,
+    UPDATE_RUNNER_RATING,
+    UPDATE_CUSTOMER_RATING,
+    COMPLETE_ERRAND,
+    CANCEL_ERRAND,
+    REFUND_PAYMENT
+}
