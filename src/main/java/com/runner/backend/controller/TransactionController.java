@@ -3,14 +3,12 @@ package com.runner.backend.controller;
 import com.runner.backend.model.TransactionModel;
 import com.runner.backend.service.transaction.TransactionService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.UUID;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/errands/{errandId}/transactions")
 @RequiredArgsConstructor

@@ -16,7 +16,9 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.StreamSupport;
 
 @Component
 @RequiredArgsConstructor
@@ -35,6 +37,11 @@ public class DbErrandService {
     public DbErrand findById(UUID id) {
         return errandRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Errand not found: " + id));
+    }
+
+    public List<DbErrand> retrieveAll() {
+        return StreamSupport.stream(errandRepository.findAll().spliterator(), false)
+                .toList();
     }
 
     /**

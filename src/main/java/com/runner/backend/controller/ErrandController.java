@@ -6,8 +6,10 @@ import com.runner.backend.service.errand.ErrandService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/errands")
 @RequiredArgsConstructor
@@ -21,6 +23,11 @@ public class ErrandController {
     @PostMapping
     public ErrandModel create(@RequestParam UUID customerId, @RequestBody ErrandModel model) {
         return errandService.create(customerId, model);
+    }
+
+    @GetMapping
+    public List<ErrandModel> getAll() {
+        return errandService.retrieveAll();
     }
 
     @GetMapping("/{id}")

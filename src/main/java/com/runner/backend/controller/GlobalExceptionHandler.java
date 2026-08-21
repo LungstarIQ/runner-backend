@@ -5,11 +5,13 @@ import com.runner.backend.exception.ErrandAlreadyClaimedException;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.Map;
 
+@CrossOrigin(origins = "http://localhost:4200")
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

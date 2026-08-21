@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -50,6 +51,12 @@ public class ErrandServiceImpl implements ErrandService {
         errand.setStatus(ErrandStatus.POSTED);
 
         return ErrandMapper.toModel(dbErrandService.save(errand));
+    }
+
+    public List<ErrandModel> retrieveAll() {
+        return dbErrandService.retrieveAll().stream()
+                .map(ErrandMapper::toModel)
+                .toList();
     }
 
     @Override
